@@ -3,6 +3,14 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.24.
 
+## Install dependencies
+
+Before running the project, install dependencies with:
+
+```bash
+npm i
+```
+
 ## Development server
 
 To start a local development server, run:
