@@ -1,0 +1,27 @@
+.tasks-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  &__skeleton {
+    border-radius: 10px;
+    background: linear-gradient(90deg, #e2e8f0 25%, #f0f4f8 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+
+    &--form {
+      height: 420px;
+      max-width: 560px;
+    }
+
+    &--list {
+      height: 360px;
+      max-width: 720px;
+    }
+  }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

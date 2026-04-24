@@ -1,0 +1,43 @@
+<section class="task-list">
+  <h2 class="task-list__heading">Tasks</h2>
+
+  @if (store.tasks().length > 0) {
+    <ul class="task-list__items">
+      @for (task of store.pagedTasks(); track task.id) {
+        <li class="task-list__item">
+          <app-task-card [task]="task" />
+        </li>
+      } @empty {
+        <li class="task-list__empty">No tasks on this page.</li>
+      }
+    </ul>
+
+    <nav class="task-list__pagination" aria-label="Task list pagination">
+      <button
+        class="task-list__page-btn"
+        type="button"
+        [disabled]="!store.hasPrev()"
+        (click)="store.prevPage()"
+        aria-label="Previous page"
+      >
+        &lsaquo; Prev
+      </button>
+
+      <span class="task-list__page-info">
+        Page {{ store.currentPage() }} of {{ store.totalPages() }}
+      </span>
+
+      <button
+        class="task-list__page-btn"
+        type="button"
+        [disabled]="!store.hasNext()"
+        (click)="store.nextPage()"
+        aria-label="Next page"
+      >
+        Next &rsaquo;
+      </button>
+    </nav>
+  } @else {
+    <p class="task-list__empty">No tasks found.</p>
+  }
+</section>

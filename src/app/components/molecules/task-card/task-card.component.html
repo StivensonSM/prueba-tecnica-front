@@ -1,0 +1,35 @@
+<article class="task-card">
+  <header class="task-card__header">
+    <h3 class="task-card__title">{{ task().title }}</h3>
+    <div class="task-card__badges">
+      <span class="task-card__state" [ngClass]="'task-card__state--' + task().state">
+        {{ stateLabel() }}
+      </span>
+    </div>
+  </header>
+
+  <p class="task-card__description">{{ task().description }}</p>
+
+  <p class="task-card__due-date">
+    <span class="task-card__due-date-label">Due:</span>
+    {{ task().dueDate | date: 'mediumDate' }}
+  </p>
+
+  @if (task().notes.length > 0) {
+    <div class="task-card__notes">
+      <button class="task-card__notes-toggle" (click)="toggleNotes()" type="button">
+        {{ notesExpanded() ? 'Hide notes' : 'Show notes' }} ({{ task().notes.length }})
+        <span class="task-card__notes-icon" [class.task-card__notes-icon--open]="notesExpanded()">
+          &#9660;
+        </span>
+      </button>
+      @if (notesExpanded()) {
+        <ul class="task-card__notes-list">
+          @for (note of task().notes; track note) {
+            <li class="task-card__notes-content">{{ note }}</li>
+          }
+        </ul>
+      }
+    </div>
+  }
+</article>

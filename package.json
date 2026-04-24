@@ -1,6 +1,10 @@
 {
   "name": "prueba-tecnica-front",
   "version": "0.0.0",
+  "author": {
+    "name": "Stivenson Sarrazola Montoya",
+    "email": "sarrazola96@gmail.com"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

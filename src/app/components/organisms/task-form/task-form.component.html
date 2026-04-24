@@ -1,0 +1,122 @@
+<form class="task-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h2 class="task-form__heading">New Task</h2>
+
+  @if (submitSuccess()) {
+    <div class="task-form__success" role="status" aria-live="polite">
+      &#10003; Task saved successfully!
+    </div>
+  }
+  <!-- Title -->
+  <div class="task-form__field">
+    <label class="task-form__label" for="tf-title">Title <span aria-hidden="true">*</span></label>
+    <input
+      id="tf-title"
+      class="task-form__input"
+      [class.task-form__input--error]="form.controls.title.invalid && form.controls.title.touched"
+      type="text"
+      formControlName="title"
+      placeholder="Task title"
+      autocomplete="off"
+    />
+    @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+      <span class="task-form__error">Title is required.</span>
+    } @else if (form.controls.title.touched && form.controls.title.hasError('maxlength')) {
+      <span class="task-form__error">Title must be 120 characters or fewer.</span>
+    }
+  </div>
+
+  <!-- Description -->
+  <div class="task-form__field">
+    <label class="task-form__label" for="tf-description">
+      Description <span aria-hidden="true">*</span>
+    </label>
+    <textarea
+      id="tf-description"
+      class="task-form__input task-form__textarea"
+      [class.task-form__input--error]="
+        form.controls.description.invalid && form.controls.description.touched
+      "
+      formControlName="description"
+      placeholder="Task description"
+      rows="3"
+    ></textarea>
+    @if (form.controls.description.touched && form.controls.description.hasError('required')) {
+      <span class="task-form__error">Description is required.</span>
+    } @else if (
+      form.controls.description.touched && form.controls.description.hasError('maxlength')
+    ) {
+      <span class="task-form__error">Description must be 500 characters or fewer.</span>
+    }
+  </div>
+
+  <!-- Due Date -->
+  <div class="task-form__field">
+    <label class="task-form__label" for="tf-due-date">
+      Due Date <span aria-hidden="true">*</span>
+    </label>
+    <input
+      id="tf-due-date"
+      class="task-form__input"
+      [class.task-form__input--error]="
+        form.controls.dueDate.invalid && form.controls.dueDate.touched
+      "
+      type="date"
+      formControlName="dueDate"
+    />
+    @if (form.controls.dueDate.touched && form.controls.dueDate.hasError('required')) {
+      <span class="task-form__error">Due date is required.</span>
+    }
+  </div>
+
+  <!-- State -->
+  <div class="task-form__field">
+    <label class="task-form__label" for="tf-state">
+      State <span aria-hidden="true">*</span>
+    </label>
+    <select id="tf-state" class="task-form__input task-form__select" formControlName="state">
+      @for (s of states; track s) {
+        <option [value]="s">{{ stateLabelMap[s] }}</option>
+      }
+    </select>
+  </div>
+
+  <!-- Notes (FormArray) -->
+  <fieldset class="task-form__fieldset" formArrayName="notes">
+    <legend class="task-form__legend">
+      Notes <span aria-hidden="true">*</span>
+      <span class="task-form__legend-hint">(at least one required)</span>
+    </legend>
+
+    @if (notesArray.touched && notesArray.hasError('atLeastOneNoteRequired')) {
+      <span class="task-form__error task-form__error--array">
+        At least one non-empty note is required.
+      </span>
+    }
+
+    @for (ctrl of notesArray.controls; track ctrl) {
+      <div class="task-form__note-row">
+        <input
+          class="task-form__input"
+          [class.task-form__input--error]="ctrl.invalid && ctrl.touched"
+          type="text"
+          [formControlName]="$index"
+          placeholder="Add a note…"
+        />
+        @if (notesArray.length > 1) {
+          <button
+            class="task-form__note-remove"
+            type="button"
+            (click)="removeNote($index)"
+            aria-label="Remove note"
+          >
+            &times;
+          </button>
+        }
+      </div>
+    }
+
+    <button class="task-form__add-note" type="button" (click)="addNote()">+ Add note</button>
+  </fieldset>
+
+  <button class="task-form__submit" type="submit">Save Task</button>
+</form>

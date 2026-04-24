@@ -1,0 +1,30 @@
+<div class="tasks-page">
+
+  <!-- API-level error banner, shown only when the interceptor captures an error -->
+  @if (apiError()) {
+    <app-error-state [message]="apiError()!" />
+  }
+
+  <!-- Task form: defer until idle so it doesn't block initial paint -->
+  @defer (on idle) {
+    <app-task-form />
+  } @placeholder {
+    <div class="tasks-page__skeleton tasks-page__skeleton--form" aria-busy="true"></div>
+  } @loading (minimum 200ms) {
+    <div class="tasks-page__skeleton tasks-page__skeleton--form" aria-busy="true"></div>
+  } @error {
+    <app-error-state message="Failed to load the task form." />
+  }
+
+  <!-- Task list: defer until visible in the viewport -->
+  @defer (on viewport) {
+    <app-task-list />
+  } @placeholder {
+    <div class="tasks-page__skeleton tasks-page__skeleton--list" aria-busy="true"></div>
+  } @loading (minimum 300ms) {
+    <div class="tasks-page__skeleton tasks-page__skeleton--list" aria-busy="true"></div>
+  } @error {
+    <app-error-state message="Failed to load the task list." />
+  }
+
+</div>
